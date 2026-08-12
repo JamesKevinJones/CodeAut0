@@ -1,6 +1,8 @@
-# HR Workflow Designer
+﻿# HR Workflow Designer
 
-A visual workflow designer for HR processes built with React and React Flow. This prototype allows HR admins to create, configure, and test internal workflows such as onboarding, leave approval, or document verification.
+A visual workflow designer for HR processes built with React and React Flow. This prototype allows HR admins to create, configure, and test internal workflows such as onboarding, leave approval, or document verification.
+
+**Live demo:** https://codeaut0.vercel.app
 
 ## Features
 
@@ -15,7 +17,7 @@ A visual workflow designer for HR processes built with React and React Flow. Thi
 
 | Technology | Purpose |
 |------------|---------|
-| React 18 | UI framework |
+| React 19 | UI framework |
 | TypeScript | Type safety |
 | React Flow (@xyflow/react) | Diagram/flow canvas |
 | Zustand | State management |
@@ -28,39 +30,39 @@ A visual workflow designer for HR processes built with React and React Flow. Thi
 
 ```
 src/
-├── components/
-│   ├── Canvas/          # Workflow canvas and sidebar
-│   │   ├── WorkflowCanvas.tsx
-│   │   ├── Sidebar.tsx
-│   │   └── Controls.tsx
-│   ├── Nodes/           # Custom React Flow node components
-│   │   ├── StartNode.tsx
-│   │   ├── TaskNode.tsx
-│   │   ├── ApprovalNode.tsx
-│   │   ├── AutomatedStepNode.tsx
-│   │   ├── EndNode.tsx
-│   │   └── index.ts
-│   ├── Forms/           # Node configuration forms
-│   │   ├── NodeFormPanel.tsx
-│   │   ├── StartNodeForm.tsx
-│   │   ├── TaskNodeForm.tsx
-│   │   ├── ApprovalNodeForm.tsx
-│   │   ├── AutomatedStepForm.tsx
-│   │   └── EndNodeForm.tsx
-│   └── Sandbox/         # Testing and simulation UI
-│       ├── TestPanel.tsx
-│       └── ExecutionLog.tsx
-├── hooks/               # Custom React hooks
-├── store/               # Zustand state management
-│   ├── workflowStore.ts
-│   └── types.ts
-├── services/            # API layer (future)
-├── utils/               # Helper functions
-├── mocks/               # MSW mock handlers
-│   ├── browser.ts
-│   └── handlers.ts
-├── App.tsx
-└── main.tsx
+â”œâ”€â”€ components/
+â”‚   â”œâ”€â”€ Canvas/          # Workflow canvas and sidebar
+â”‚   â”‚   â”œâ”€â”€ WorkflowCanvas.tsx
+â”‚   â”‚   â”œâ”€â”€ Sidebar.tsx
+â”‚   â”‚   â””â”€â”€ Controls.tsx
+â”‚   â”œâ”€â”€ Nodes/           # Custom React Flow node components
+â”‚   â”‚   â”œâ”€â”€ StartNode.tsx
+â”‚   â”‚   â”œâ”€â”€ TaskNode.tsx
+â”‚   â”‚   â”œâ”€â”€ ApprovalNode.tsx
+â”‚   â”‚   â”œâ”€â”€ AutomatedStepNode.tsx
+â”‚   â”‚   â”œâ”€â”€ EndNode.tsx
+â”‚   â”‚   â””â”€â”€ index.ts
+â”‚   â”œâ”€â”€ Forms/           # Node configuration forms
+â”‚   â”‚   â”œâ”€â”€ NodeFormPanel.tsx
+â”‚   â”‚   â”œâ”€â”€ StartNodeForm.tsx
+â”‚   â”‚   â”œâ”€â”€ TaskNodeForm.tsx
+â”‚   â”‚   â”œâ”€â”€ ApprovalNodeForm.tsx
+â”‚   â”‚   â”œâ”€â”€ AutomatedStepForm.tsx
+â”‚   â”‚   â””â”€â”€ EndNodeForm.tsx
+â”‚   â””â”€â”€ Sandbox/         # Testing and simulation UI
+â”‚       â”œâ”€â”€ TestPanel.tsx
+â”‚       â””â”€â”€ ExecutionLog.tsx
+â”œâ”€â”€ hooks/               # Custom React hooks
+â”œâ”€â”€ store/               # Zustand state management
+â”‚   â”œâ”€â”€ workflowStore.ts
+â”‚   â””â”€â”€ types.ts
+â”œâ”€â”€ services/            # API layer (future)
+â”œâ”€â”€ utils/               # Helper functions
+â”œâ”€â”€ mocks/               # MSW mock handlers
+â”‚   â”œâ”€â”€ browser.ts
+â”‚   â””â”€â”€ handlers.ts
+â”œâ”€â”€ App.tsx
+â””â”€â”€ main.tsx
 ```
 
 ## Architecture Decisions
