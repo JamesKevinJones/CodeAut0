@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useEffect } from 'react';
 import type { StartNodeData } from '../../store/types';
 
@@ -14,15 +14,13 @@ interface FormData {
 }
 
 export default function StartNodeForm({ data, onSave }: StartNodeFormProps) {
-  const { register, handleSubmit, watch, setValue } = useForm<FormData>({
+  const { register, watch } = useForm<FormData>({
     defaultValues: {
       label: data.label || '',
       title: data.title || '',
       metadata: data.metadata ? Object.entries(data.metadata).map(([k, v]) => `${k}:${v}`).join(', ') : '',
     }
   });
-
-  const values = watch();
 
   useEffect(() => {
     const subscription = watch((value) => {

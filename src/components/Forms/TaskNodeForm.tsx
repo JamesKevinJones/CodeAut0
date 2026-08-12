@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useEffect } from 'react';
 import type { TaskNodeData } from '../../store/types';
 
@@ -17,7 +17,7 @@ interface FormData {
 }
 
 export default function TaskNodeForm({ data, onSave }: TaskNodeFormProps) {
-  const { register, handleSubmit, watch } = useForm<FormData>({
+  const { register, watch } = useForm<FormData>({
     defaultValues: {
       label: data.label || 'Task',
       title: data.title || '',
@@ -27,8 +27,6 @@ export default function TaskNodeForm({ data, onSave }: TaskNodeFormProps) {
       customFields: data.customFields ? Object.entries(data.customFields).map(([k, v]) => `${k}:${v}`).join(', ') : '',
     }
   });
-
-  const values = watch();
 
   useEffect(() => {
     const subscription = watch((value) => {

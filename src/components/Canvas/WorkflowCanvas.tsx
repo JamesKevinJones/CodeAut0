@@ -1,4 +1,4 @@
-import { useCallback, useRef, useEffect, useState } from 'react';
+﻿import { useCallback, useRef, useEffect } from 'react';
 import {
   ReactFlow,
   useNodesState,
@@ -20,7 +20,7 @@ import type {
 import '@xyflow/react/dist/style.css';
 import { v4 as uuidv4 } from 'uuid';
 import { useWorkflowStore } from '../../store/workflowStore';
-import type { NodeType, NodeData, ValidationError } from '../../store/types';
+import type { NodeType, NodeData } from '../../store/types';
 import { nodeTypes } from '../Nodes';
 import Sidebar from './Sidebar';
 import NodeFormPanel from '../Forms/NodeFormPanel';
@@ -33,7 +33,6 @@ function WorkflowCanvasInner() {
     setNodes,
     setEdges,
     addNode,
-    addEdge: addEdgeToStore,
     deleteNode,
     setSelectedNode,
     selectedNodeId,

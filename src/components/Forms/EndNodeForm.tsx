@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useEffect } from 'react';
 import type { EndNodeData } from '../../store/types';
 
@@ -14,15 +14,13 @@ interface FormData {
 }
 
 export default function EndNodeForm({ data, onSave }: EndNodeFormProps) {
-  const { register, handleSubmit, watch } = useForm<FormData>({
+  const { register, watch } = useForm<FormData>({
     defaultValues: {
       label: data.label || 'End',
       endMessage: data.endMessage || '',
       showSummary: data.showSummary || false,
     }
   });
-
-  const values = watch();
 
   useEffect(() => {
     const subscription = watch((value) => {

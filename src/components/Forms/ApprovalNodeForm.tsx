@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useEffect } from 'react';
 import type { ApprovalNodeData } from '../../store/types';
 
@@ -15,7 +15,7 @@ interface FormData {
 }
 
 export default function ApprovalNodeForm({ data, onSave }: ApprovalNodeFormProps) {
-  const { register, handleSubmit, watch } = useForm<FormData>({
+  const { register, watch } = useForm<FormData>({
     defaultValues: {
       label: data.label || 'Approval',
       title: data.title || '',
@@ -23,8 +23,6 @@ export default function ApprovalNodeForm({ data, onSave }: ApprovalNodeFormProps
       autoApproveThreshold: data.autoApproveThreshold || 0,
     }
   });
-
-  const values = watch();
 
   useEffect(() => {
     const subscription = watch((value) => {

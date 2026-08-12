@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+﻿import { useForm } from 'react-hook-form';
 import { useEffect, useState } from 'react';
 import type { AutomatedStepNodeData } from '../../store/types';
 import { useWorkflowStore } from '../../store/workflowStore';
@@ -19,7 +19,7 @@ export default function AutomatedStepForm({ data, onSave }: AutomatedStepFormPro
   const automations = useWorkflowStore((state) => state.automations);
   const [selectedAction, setSelectedAction] = useState<string>(data.actionId || '');
 
-  const { register, handleSubmit, watch, setValue } = useForm<FormData>({
+  const { register, watch, setValue } = useForm<FormData>({
     defaultValues: {
       label: data.label || 'Automated',
       title: data.title || '',
@@ -27,8 +27,6 @@ export default function AutomatedStepForm({ data, onSave }: AutomatedStepFormPro
       actionParams: data.actionParams ? Object.entries(data.actionParams).map(([k, v]) => `${k}:${v}`).join(', ') : '',
     }
   });
-
-  const values = watch();
 
   const selectedAutomation = automations.find(a => a.id === selectedAction);
 
