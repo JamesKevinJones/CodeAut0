@@ -468,14 +468,48 @@ button:focus-visible,
 .react-flow__background { background-color: var(--sheet); }
 
 .react-flow__handle {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #fff;
   border: 1.5px solid var(--ink-soft);
-  transition: background 120ms ease, border-color 120ms ease;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
 }
-.react-flow__handle:hover { background: var(--select); border-color: var(--select); }
+
+/* A generous invisible target. The visible dot stays small so the sheet
+   reads as a drawing, but it is forgiving to grab. */
+.react-flow__handle::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+}
+
+/* Connection points announce themselves when you approach the node. */
+.node:hover .react-flow__handle {
+  background: var(--select);
+  border-color: var(--select);
+  transform: scale(1.2);
+}
+
+.react-flow__handle:hover {
+  background: var(--select);
+  border-color: var(--select);
+  transform: scale(1.45);
+}
+
+.react-flow__handle.connectingfrom,
+.react-flow__handle.connectingto {
+  background: var(--select);
+  border-color: var(--select);
+  transform: scale(1.45);
+}
+
+.react-flow__connectionline path {
+  stroke: var(--select);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
 
 .react-flow__edge-path { stroke-width: 1.5; stroke: var(--ink-soft); }
 .react-flow__edge.selected .react-flow__edge-path { stroke: var(--select); stroke-width: 2; }

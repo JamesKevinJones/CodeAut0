@@ -54,7 +54,9 @@ export default function Sidebar({ onDragStart }: SidebarProps) {
           className="mono"
           style={{ fontSize: 10, color: 'var(--ink-faint)', marginTop: 10, lineHeight: 1.5 }}
         >
-          Drag onto the sheet. Select a node and press Delete to remove it.
+          Drag onto the sheet. To link two nodes, drag from the dot under one
+          onto the dot above the next. Select a node and press Delete to remove
+          it.
         </p>
       </div>
 
