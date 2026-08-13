@@ -98,6 +98,14 @@ export default function Sidebar({ onDragStart }: SidebarProps) {
             </div>
           ))}
       </div>
+
+      <div className="rail__help">
+        <button
+          onClick={() => window.dispatchEvent(new Event('codeauto:open-guide'))}
+        >
+          How to use this
+        </button>
+      </div>
     </aside>
   )
 }

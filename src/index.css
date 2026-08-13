@@ -463,6 +463,217 @@ button:focus-visible,
   outline-offset: 2px;
 }
 
+/* ---------- overlays: report and guide -------------------------------- */
+
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(31, 37, 42, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.report,
+.guide {
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 0 18px 50px rgba(31, 37, 42, 0.3);
+  max-height: 84vh;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.report { max-width: 620px; }
+.guide  { max-width: 760px; }
+
+.report__head,
+.guide__head {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ink);
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.report__close,
+.guide__close {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.report__close:hover,
+.guide__close:hover { background: var(--sheet); color: var(--ink); }
+
+.report__steps { padding: 4px 14px 16px; }
+
+.step {
+  display: grid;
+  grid-template-columns: 26px 74px 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.step__n { font-size: 10px; color: var(--ink-faint); }
+
+.step__kind {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.step__msg { font-size: 12.5px; color: var(--ink); line-height: 1.4; }
+
+.step__status {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.step__status[data-status="completed"] { color: var(--verify); }
+.step__status[data-status="skipped"]   { color: var(--n-automated); }
+
+/* ---------- guide ----------------------------------------------------- */
+
+.guide__body { padding: 16px 18px 22px; }
+
+.guide__intro {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+  max-width: 62ch;
+}
+
+.guide__step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.guide__n {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--select);
+  padding-top: 2px;
+}
+
+.guide__h {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.guide__p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 66ch;
+}
+
+.guide__p code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  background: var(--sheet);
+  border: 1px solid var(--rule-soft);
+  padding: 1px 4px;
+}
+
+.guide__legend {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.guide__legend-row {
+  display: grid;
+  grid-template-columns: 30px 92px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+
+.guide__legend-code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.guide__legend-name {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.guide__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--rule);
+}
+
+/* A quiet way back into the guide. */
+.rail__help {
+  margin: auto 0 0;
+  padding: 14px 18px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.rail__help button {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 6px 12px;
+  cursor: pointer;
+  width: 100%;
+}
+.rail__help button:hover { background: #fff; color: var(--ink); border-color: var(--ink-soft); }
+
 /* ---------- react flow ----------------------------------------------- */
 
 .react-flow__background { background-color: var(--sheet); }
@@ -485,24 +696,22 @@ button:focus-visible,
   border-radius: 50%;
 }
 
-/* Connection points announce themselves when you approach the node. */
+/* Connection points announce themselves when you approach the node.
+   Colour only — never transform. React Flow caches each handle's bounds for
+   hit-testing, so scaling one moves it away from where a connection drag is
+   actually detected, and links silently fail to form. */
 .node:hover .react-flow__handle {
   background: var(--select);
   border-color: var(--select);
-  transform: scale(1.2);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.16);
 }
 
-.react-flow__handle:hover {
-  background: var(--select);
-  border-color: var(--select);
-  transform: scale(1.45);
-}
-
+.react-flow__handle:hover,
 .react-flow__handle.connectingfrom,
 .react-flow__handle.connectingto {
   background: var(--select);
   border-color: var(--select);
-  transform: scale(1.45);
+  box-shadow: 0 0 0 4px rgba(31, 78, 121, 0.26);
 }
 
 .react-flow__connectionline path {

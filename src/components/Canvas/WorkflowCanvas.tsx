@@ -9,6 +9,7 @@ import {
   applyNodeChanges,
   applyEdgeChanges,
   addEdge,
+  useReactFlow,
 } from '@xyflow/react';
 import type {
   Connection,
@@ -44,6 +45,7 @@ function WorkflowCanvasInner() {
   } = useWorkflowStore();
 
   const reactFlowWrapper = useRef<HTMLDivElement>(null);
+  const { screenToFlowPosition } = useReactFlow();
 
   // Synchronize local state with store
   const [nodes, setNodesState] = useNodesState(storeNodes);
@@ -104,11 +106,11 @@ function WorkflowCanvasInner() {
 
       if (!reactFlowWrapper.current) return;
 
-      const bounds = reactFlowWrapper.current.getBoundingClientRect();
-      const position = {
-        x: event.clientX - bounds.left - 100,
-        y: event.clientY - bounds.top - 50,
-      };
+      // Convert screen coordinates to canvas coordinates. Subtracting the
+      // wrapper offset by hand ignored pan and zoom, so a node dropped on a
+      // panned or zoomed sheet landed somewhere else entirely.
+      const dropped = screenToFlowPosition({ x: event.clientX, y: event.clientY });
+      const position = { x: dropped.x - 110, y: dropped.y - 40 };
 
       const newNode: Node<NodeData> = {
         id: `node-${uuidv4()}`,
@@ -138,7 +140,7 @@ function WorkflowCanvasInner() {
 
       addNode(newNode);
     },
-    [addNode]
+    [addNode, screenToFlowPosition]
   );
 
   const onNodeClick = useCallback(
