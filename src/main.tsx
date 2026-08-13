@@ -4,13 +4,14 @@ import './index.css';
 import App from './App.tsx';
 
 async function enableMocking() {
-  if (import.meta.env.DEV) {
-    const { worker } = await import('./mocks/browser');
-    // Start the service worker
-    return worker.start({
-      onUnhandledRequest: 'bypass',
-    });
-  }
+  // The mock worker runs in production too. This app has no backend, so
+  // gating it behind DEV meant the deployed demo 404'd on /api/automations
+  // and the automation action list came up empty for every visitor.
+  const { worker } = await import('./mocks/browser');
+  return worker.start({
+    onUnhandledRequest: 'bypass',
+    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+  });
 }
 
 enableMocking().then(() => {

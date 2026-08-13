@@ -1,14 +1,14 @@
-﻿import { useCallback, useRef, useEffect } from 'react';
+import { useCallback, useRef, useEffect } from 'react';
 import {
   ReactFlow,
   useNodesState,
   useEdgesState,
   Background,
+  BackgroundVariant,
   ReactFlowProvider,
   applyNodeChanges,
   applyEdgeChanges,
   addEdge,
-  Panel,
 } from '@xyflow/react';
 import type {
   Connection,
@@ -25,6 +25,7 @@ import { nodeTypes } from '../Nodes';
 import Sidebar from './Sidebar';
 import NodeFormPanel from '../Forms/NodeFormPanel';
 import CanvasControls from './Controls';
+import TitleBlock from './TitleBlock';
 
 function WorkflowCanvasInner() {
   const {
@@ -178,7 +179,7 @@ function WorkflowCanvasInner() {
   const isValid = validationErrors.length === 0 && storeNodes.length > 0;
 
   return (
-    <div className="flex h-full w-full bg-slate-50 overflow-hidden font-sans">
+    <div className="flex h-full w-full overflow-hidden">
       <Sidebar
         onDragStart={(event, nodeType) => {
           event.dataTransfer.setData('application/reactflow', nodeType);
@@ -187,20 +188,6 @@ function WorkflowCanvasInner() {
       />
       
       <div className="flex-1 relative" ref={reactFlowWrapper}>
-        {/* Canvas Breadcrumbs / Header Overlay */}
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center pointer-events-none text-center">
-           <div className="flex items-center gap-3 mb-3">
-             <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">User Automation</span>
-             <div className="w-1 h-1 rounded-full bg-slate-300" />
-             <span className="text-[10px] font-black text-slate-800 uppercase tracking-[0.3em]">Flow Designer</span>
-           </div>
-           <h2 className="text-2xl font-display font-black text-slate-900 tracking-tight flex items-center gap-3 pointer-events-auto cursor-default">
-             Automated Onboarding
-             <svg className="w-5 h-5 text-slate-300 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" /></svg>
-           </h2>
-           <p className="text-[11px] font-black text-slate-400 mt-1 uppercase tracking-wider">Configuration Hub & Logic Orchestration</p>
-        </div>
-
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -214,28 +201,10 @@ function WorkflowCanvasInner() {
           nodeTypes={nodeTypes}
           fitView
           deleteKeyCode={[]}
-          className="bg-slate-50"
+          proOptions={{ hideAttribution: true }}
         >
-          <Background color="#cbd5e1" gap={24} size={1} />
-          
-          <Panel position="top-right" className="pointer-events-none mt-4 mr-4">
-            {validationErrors.length > 0 && storeNodes.length > 0 && (
-              <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-red-100 max-w-sm pointer-events-auto">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.6)] animate-pulse" />
-                  <h3 className="text-sm font-black text-slate-800 uppercase tracking-widest">Critical Issues ({validationErrors.length})</h3>
-                </div>
-                <div className="space-y-3">
-                  {validationErrors.map((error, idx) => (
-                    <div key={idx} className="group flex gap-3 p-3 rounded-xl bg-red-50/50 border border-red-100/50 transition-colors hover:bg-red-50">
-                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-xs">!</div>
-                      <p className="text-xs text-red-700 leading-tight font-semibold py-0.5">{error.message}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </Panel>
+          {/* Ruled sheet, not a dot grid: a drawing is measured. */}
+          <Background variant={BackgroundVariant.Lines} color="#d6dad2" gap={28} size={1} />
 
           <CanvasControls
             onReset={() => {
@@ -250,9 +219,11 @@ function WorkflowCanvasInner() {
             isValid={isValid}
           />
         </ReactFlow>
+
+        <TitleBlock />
       </div>
 
-      <div className="w-80 bg-white border-l border-slate-200">
+      <div className="inspector">
         <NodeFormPanel />
       </div>
     </div>

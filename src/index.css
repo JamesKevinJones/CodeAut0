@@ -1,102 +1,492 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap');
+
+/* ------------------------------------------------------------------
+   CodeAuto — a drafting sheet for processes.
+
+   The app's real behaviour is that it checks your drawing: "must have an
+   End node", "node is not connected". That is a draughtsman and a checker,
+   so the design comes from engineering drawings — a ruled sheet, hairline
+   rules rather than shadows, monospace annotations, and a title block in
+   the corner carrying the sheet's status.
+   ------------------------------------------------------------------ */
 
 :root {
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --bg-main: #f8fafc;
-  --sidebar-bg: #ffffff;
-  --border-color: #e2e8f0;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  color-scheme: light;
+
+  --sheet:        #edefea;   /* drafting paper */
+  --sheet-deep:   #e3e6df;
+  --sheet-grid:   #d6dad2;
+  --panel:        #f6f7f4;
+  --panel-edge:   #cfd4cb;
+
+  --ink:          #1f252a;   /* graphite */
+  --ink-soft:     #5c666e;
+  --ink-faint:    #8b949a;
+
+  --rule:         #c3c9c0;
+  --rule-soft:    #dcdfd8;
+
+  --stamp:        #b0392c;   /* checker's red — failures only */
+  --verify:       #2f6b4f;   /* approved */
+  --select:       #1f4e79;   /* drafting blue — selection */
+
+  /* Node accents, kept to pencil tones so the sheet stays quiet. */
+  --n-start:      #2f6b4f;
+  --n-task:       #1f4e79;
+  --n-approval:   #6b4e8c;
+  --n-automated:  #a5682a;
+  --n-end:        #b0392c;
+
+  --rail-w: 264px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body, #root {
   height: 100%;
   width: 100%;
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  font-family: 'Inter', sans-serif;
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: 'Outfit', sans-serif;
+/* Annotation type: the lettering on a drawing. */
+.anno {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  color: var(--ink-faint);
 }
 
-/* React Flow customizations */
-.react-flow__background {
-  background-color: #f1f5f9;
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.react-flow__container {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 24px 24px;
+/* ---------- rails --------------------------------------------------- */
+
+.rail {
+  width: var(--rail-w);
+  height: 100%;
+  background: var(--panel);
+  border-right: 1px solid var(--panel-edge);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-.react-flow__node {
+.rail__head {
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.rail__title {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.rail__sub {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-top: 5px;
+}
+
+.rail__section {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.rail__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rail__legend .line {
+  height: 1px;
+  flex: 1;
+  background: var(--rule-soft);
+}
+
+/* ---------- palette items ------------------------------------------- */
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  cursor: grab;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.chip + .chip { margin-top: 6px; }
+
+.chip:hover { background: #fbfcfa; border-color: var(--accent); }
+.chip:active { cursor: grabbing; }
+
+.chip__key {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.chip__label {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.chip__hint {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+
+/* ---------- the checklist ------------------------------------------- */
+
+.check {
+  display: flex;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--rule);
   cursor: pointer;
+  transition: background 120ms ease;
 }
 
-.react-flow__handle {
-  width: 8px;
-  height: 8px;
-  background: var(--primary);
-  border: 2px solid white;
-  transition: all 0.2s;
+.check:hover { background: rgba(176, 57, 44, 0.05); }
+
+.check__n {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--stamp);
+  padding-top: 1px;
+  flex-shrink: 0;
 }
 
-.react-flow__handle:hover {
-  width: 10px;
-  height: 10px;
-  transform: scale(1.2);
+.check__msg {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
-.react-flow__edge-path {
-  stroke-width: 2.5;
-  stroke: #94a3b8;
-  transition: stroke 0.2s;
+.check--clear {
+  color: var(--verify);
+  font-size: 12px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: none;
 }
 
-.react-flow__edge.selected .react-flow__edge-path {
-  stroke: var(--primary);
-  stroke-width: 3.5;
+/* ---------- canvas nodes -------------------------------------------- */
+
+.node {
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(31, 37, 42, 0.09), 0 6px 16px rgba(31, 37, 42, 0.06);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 
-.react-flow__controls {
-  box-shadow: var(--shadow-lg) !important;
-  border: none !important;
-  border-radius: var(--radius-md) !important;
+.node[data-selected="true"] {
+  border-color: var(--select);
+  box-shadow: 0 0 0 2px rgba(31, 78, 121, 0.22), 0 6px 18px rgba(31, 37, 42, 0.12);
+}
+
+.node[data-flagged="true"] {
+  border-color: var(--stamp);
+  box-shadow: 0 0 0 2px rgba(176, 57, 44, 0.2);
+}
+
+.node__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px 7px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.node__kind {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.node__id {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  color: var(--ink-faint);
+}
+
+.node__body { padding: 10px 12px 12px; }
+
+.node__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.node__desc {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.react-flow__controls-button {
-  border-bottom: 1px solid #f1f5f9 !important;
-  background: white !important;
+/* Field lines read like a specification table, not stat tiles. */
+.node__spec {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--rule);
+  display: grid;
+  gap: 3px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+.node__spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+.node__spec-key { color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.node__spec-val { color: var(--ink); text-align: right; }
+
+/* ---------- title block --------------------------------------------- */
+
+.titleblock {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  width: 268px;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 0 4px 18px rgba(31, 37, 42, 0.12);
 }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 10px;
+
+.titleblock__name {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ink);
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+
+.titleblock__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.titleblock__cell {
+  padding: 7px 12px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.titleblock__cell:nth-child(2n) { border-right: none; }
+
+.titleblock__k {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: block;
+}
+
+.titleblock__v {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--ink);
+  margin-top: 2px;
+  display: block;
+}
+
+.titleblock__status {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.titleblock__status[data-ok="true"]  { color: var(--verify); }
+.titleblock__status[data-ok="false"] { color: var(--stamp); }
+
+.stamp-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* ---------- controls ------------------------------------------------ */
+
+/* Anchored left so it never collides with the title block on the right. */
+.toolbar {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 4px 18px rgba(31, 37, 42, 0.1);
+}
+
+.tool {
+  padding: 8px 11px;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  border-right: 1px solid var(--rule-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.tool:hover { background: var(--sheet); color: var(--ink); }
+.tool:last-child { border-right: none; }
+.tool--danger:hover { color: var(--stamp); background: rgba(176, 57, 44, 0.06); }
+
+.tool--primary {
+  background: var(--ink);
+  color: #fff;
+}
+.tool--primary:hover { background: #000; color: #fff; }
+.tool--primary:disabled {
+  background: var(--sheet-deep);
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+/* ---------- inspector ------------------------------------------------ */
+
+.inspector {
+  width: 300px;
+  height: 100%;
+  background: var(--panel);
+  border-left: 1px solid var(--panel-edge);
+  overflow-y: auto;
+}
+
+.field-label {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field-input,
+.inspector input,
+.inspector select,
+.inspector textarea {
+  width: 100%;
+  padding: 7px 9px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.inspector input:focus,
+.inspector select:focus,
+.inspector textarea:focus,
+.field-input:focus {
+  outline: 2px solid var(--select);
+  outline-offset: -1px;
+  border-color: var(--select);
+}
+
+button:focus-visible,
+.chip:focus-visible,
+.check:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: 2px;
+}
+
+/* ---------- react flow ----------------------------------------------- */
+
+.react-flow__background { background-color: var(--sheet); }
+
+.react-flow__handle {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--ink-soft);
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.react-flow__handle:hover { background: var(--select); border-color: var(--select); }
+
+.react-flow__edge-path { stroke-width: 1.5; stroke: var(--ink-soft); }
+.react-flow__edge.selected .react-flow__edge-path { stroke: var(--select); stroke-width: 2; }
+
+.react-flow__attribution { display: none; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
