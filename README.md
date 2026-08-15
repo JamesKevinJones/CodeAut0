@@ -76,6 +76,12 @@ The redesign also removed some dishonest UI and fixed a production bug:
 - **Dead navigation.** Dashboard, Compliance and Scheduler links (with a static "11" badge) went nowhere. Removed — the app is one screen.
 - **The mock API never ran in production.** MSW was gated behind `import.meta.env.DEV`, so the deployed demo 404'd on `/api/automations` and the automation action list was empty for every visitor. The worker now starts in production too, since this app has no backend.
 
+## Elsewhere
+
+Part of [my portfolio](https://portfolio-website-eight-kappa-iwtiz3w2ef.vercel.app),
+which introduces each project by the thing it refuses to do. This one refuses to
+run a workflow that doesn't check out.
+
 ## License
 
 MIT
